@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alpine Ridge Flight — fly the valley, thread the rings, land the runway</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./src/style.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.min.js" } }
+</script>
+</head>
+<body>
+<div id="game-root"></div>
+
+<!-- Flight HUD: instruments that look flown, not drawn -->
+<div id="hud" class="hidden">
+  <div id="hud-top">
+    <div class="hud-box" id="hud-mission">
+      <div class="hud-label">MISSION</div>
+      <div id="mission-text">Thread all 6 rings, then land on runway 09</div>
+      <div id="mission-sub">Rings <span id="rings-done">0</span>/6 &middot; Score <span id="score">0</span></div>
+    </div>
+    <div class="hud-box" id="hud-compass">
+      <div class="hud-label">HEADING</div>
+      <div id="compass-strip"></div>
+      <div id="heading-value">090&deg;</div>
+    </div>
+    <div class="hud-box" id="hud-clock">
+      <div class="hud-label">TIME</div>
+      <div id="clock-value">00:00</div>
+      <div id="fps-value"></div>
+    </div>
+  </div>
+
+  <div id="hud-left">
+    <div class="hud-box gauge">
+      <div class="hud-label">AIRSPEED &middot; KT</div>
+      <div class="gauge-value" id="speed-value">0</div>
+      <div class="gauge-bar"><div id="speed-bar" class="gauge-fill"></div></div>
+      <div class="gauge-marks"><span>0</span><span>120</span><span>240</span></div>
+    </div>
+    <div class="hud-box gauge">
+      <div class="hud-label">ALTITUDE &middot; FT</div>
+      <div class="gauge-value" id="alt-value">0</div>
+      <div class="gauge-bar"><div id="alt-bar" class="gauge-fill"></div></div>
+      <div class="gauge-marks"><span>0</span><span>4000</span><span>8000</span></div>
+    </div>
+    <div class="hud-box gauge">
+      <div class="hud-label">VERTICAL SPEED &middot; FT/MIN</div>
+      <div class="gauge-value" id="vspeed-value">0</div>
+      <div id="vspeed-arrow">&#9650;</div>
+    </div>
+  </div>
+
+  <div id="hud-right">
+    <div class="hud-box gauge">
+      <div class="hud-label">THROTTLE</div>
+      <div class="gauge-value" id="throttle-value">0%</div>
+      <div class="gauge-bar vertical"><div id="throttle-bar" class="gauge-fill"></div></div>
+    </div>
+    <div class="hud-box gauge">
+      <div class="hud-label">FUEL</div>
+      <div class="gauge-value" id="fuel-value">100%</div>
+      <div class="gauge-bar"><div id="fuel-bar" class="gauge-fill fuel"></div></div>
+      <div class="gauge-note" id="fuel-note">Full tanks</div>
+    </div>
+    <div class="hud-box gauge">
+      <div class="hud-label">DAMAGE</div>
+      <div class="gauge-value" id="damage-value">0%</div>
+      <div class="gauge-bar"><div id="damage-bar" class="gauge-fill damage"></div></div>
+    </div>
+  </div>
+
+  <div id="hud-bottom">
+    <div id="attitude">
+      <div id="attitude-horizon"></div>
+      <div id="attitude-plane">&#9992;</div>
+    </div>
+    <div id="center-message"></div>
+    <div id="controls-hint">W/S throttle &middot; Arrows pitch &amp; roll &middot; C camera &middot; P pause &middot; R restart &middot; M mute</div>
+  </div>
+</div>
+
+<!-- Title / briefing screen -->
+<div id="screen-title" class="screen">
+  <div class="screen-card">
+    <div class="screen-eyebrow">ALPINE RIDGE &middot; VALLEY RUN</div>
+    <h1>Alpine Ridge Flight</h1>
+    <p class="screen-lede">A dawn patrol over the high valley. Thread all six glowing rings,
+      mind your fuel, then bring her home on runway 09 &mdash; gentle as snowfall.</p>
+    <div class="screen-rules">
+      <div><b>W / S</b> throttle up / down</div>
+      <div><b>&larr; &rarr;</b> roll &nbsp;&middot;&nbsp; <b>&uarr; &darr;</b> pitch</div>
+      <div><b>C</b> chase / cockpit camera &nbsp;&middot;&nbsp; <b>P</b> pause &nbsp;&middot;&nbsp; <b>R</b> restart</div>
+      <div>Fly slow and level through a ring to score. Land on the runway under 600 ft/min to refuel.</div>
+      <div>Hard impact or empty tanks ends the sortie. Three sorties per day.</div>
+    </div>
+    <button id="btn-fly" class="screen-button">TAKE OFF &rsaquo;</button>
+    <div class="screen-foot">Best with keyboard &middot; runs fully offline &middot; built for make.fun</div>
+  </div>
+</div>
+
+<!-- End-of-sortie screen -->
+<div id="screen-end" class="screen hidden">
+  <div class="screen-card">
+    <div class="screen-eyebrow" id="end-eyebrow">SORTIE OVER</div>
+    <h1 id="end-title">Down safe</h1>
+    <p class="screen-lede" id="end-text"></p>
+    <div class="screen-stats" id="end-stats"></div>
+    <button id="btn-again" class="screen-button">FLY AGAIN &rsaquo;</button>
+  </div>
+</div>
+
+<div id="toast"></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
